@@ -1,0 +1,22 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets : ne JAMAIS publier
+.env
+*.json.key
+credentials*.json
+service-account*.json
+
+# Données locales
+data/
+
+# dbt (utilisé plus tard)
+target/
+dbt_packages/
+logs/
+
+# Éditeur / système
+.vscode/
+.DS_Store
