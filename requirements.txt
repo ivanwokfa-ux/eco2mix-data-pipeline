@@ -4,3 +4,5 @@ python-dotenv>=1.0
 pytest>=8.0
 tzdata>=2024.1
 google-cloud-bigquery>=3.25
+dbt-core>=1.12
+dbt-bigquery>=1.12

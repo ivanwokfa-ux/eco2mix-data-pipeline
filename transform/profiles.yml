@@ -1,0 +1,13 @@
+eco2mix:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      dataset: eco2mix_dev        # dataset par défaut où dbt crée ses modèles
+      location: EU                # même emplacement que raw_eco2mix
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive
