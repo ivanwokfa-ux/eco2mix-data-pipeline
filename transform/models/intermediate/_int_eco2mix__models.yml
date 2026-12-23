@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_eco2mix__mix_15min
+    description: "Mix electrique au pas de 15 minutes : totaux de production et parts des filieres."
+    columns:
+      - name: mesure_at_utc
+        data_tests:
+          - not_null
+          - unique
+      - name: heure_paris
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 23
+      - name: production_totale_mw
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+      - name: part_renouvelable
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: part_fossile
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
