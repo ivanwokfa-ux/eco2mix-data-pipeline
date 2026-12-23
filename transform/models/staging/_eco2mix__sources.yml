@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: eco2mix_raw
+    description: "Données brutes chargées chaque jour par le script Python d'ingestion."
+    database: "{{ env_var('GCP_PROJECT_ID') }}"
+    schema: "{{ env_var('BQ_DATASET_RAW', 'raw_eco2mix') }}"
+    tables:
+      - name: eco2mix_national_raw
+        description: "Une ligne par enregistrement de l'API éCO2mix nationale (pas de 15 min), stocké en JSON dans la colonne payload."
+        columns:
+          - name: date_jour
+            description: "Jour des mesures (heure de Paris), clé de partition."
+            data_tests:
+              - not_null
+          - name: payload
+            description: "Enregistrement brut de l'API, au format JSON."
+            data_tests:
+              - not_null
