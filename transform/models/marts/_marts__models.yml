@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fct_mix_quotidien
+    description: "Bilan électrique quotidien : énergies (GWh), parts des filières et intensité carbone."
+    columns:
+      - name: date_locale
+        description: "Jour (heure de Paris). Clé unique."
+        data_tests:
+          - not_null
+          - unique
+      - name: nb_mesures
+        description: "Quarts d'heure présents : 96 un jour normal, 92 ou 100 au changement d'heure."
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 92
+                max_value: 100
+      - name: taux_co2_moyen_g_kwh
+        description: "Intensité carbone moyenne pondérée par la production (gCO2/kWh)."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 200
+
+  - name: fct_profil_horaire_co2
+    description: "Profil moyen par heure de la journée, avec classement des heures les moins carbonées."
+    columns:
+      - name: heure_paris
+        description: "Heure de la journée (0 à 23), heure de Paris. Clé unique."
+        data_tests:
+          - not_null
+          - unique
+      - name: rang_moins_carbone
+        description: "1 = heure en moyenne la moins carbonée."
+        data_tests:
+          - not_null
