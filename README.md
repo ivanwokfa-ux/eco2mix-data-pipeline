@@ -1,4 +1,5 @@
 # eco2mix-data-pipeline
+![Pipeline quotidien](https://github.com/ivanwokfa-ux/eco2mix-data-pipeline/actions/workflows/daily_pipeline.yml/badge.svg)
 
 Pipeline de données de bout en bout sur l'électricité en France (RTE éCO2mix) :
 collecte Python → Google BigQuery → transformations dbt → tableau de bord.
