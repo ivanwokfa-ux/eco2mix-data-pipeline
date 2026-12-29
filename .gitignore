@@ -19,4 +19,4 @@ logs/
 
 # Éditeur / système
 .vscode/
-.DS_Store
+.DS_Store.user.yml
